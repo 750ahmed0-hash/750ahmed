@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة الإسراء – لعبة تفسير الآيات 23–30</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f1ee;--card:#fbfdfc;--ink:#23403d;--soft:#5d7a76;--teal:#4f8f8b;--sage:#a9c9bd;--sand:#e9dcc3;--ok:#5fa383;--no:#c98a8a;--line:#d3e2dd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16282a;--card:#1f3638;--ink:#e6f1ee;--soft:#a3bdb8;--teal:#7cc0ba;--sage:#34575a;--sand:#5a5440;--ok:#6fbf99;--no:#d79a9a;--line:#2f4b4d}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,var(--sage) 0,transparent 45%),var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;display:flex;justify-content:center;padding:18px}
+.app{width:100%;max-width:560px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:0 10px 30px rgba(35,64,61,.08)}
+h1{font-family:Amiri,serif;font-size:34px;margin:6px 0 4px;line-height:1.4;color:var(--teal)}
+h2{font-family:Amiri,serif;font-size:24px;line-height:1.8;margin:14px 0 16px}
+p{line-height:1.9;color:var(--soft);margin:6px 0}
+.badge{display:inline-block;background:var(--sand);color:var(--ink);padding:4px 14px;border-radius:99px;font-size:14px}
+.credits{margin-top:18px;padding:14px;border-radius:16px;background:var(--bg);font-size:15px;line-height:2;text-align:center}
+.credits b{color:var(--teal)}
+button{font-family:inherit;font-size:17px;cursor:pointer;border:0}
+.main{width:100%;background:var(--teal);color:#fff;padding:14px;border-radius:14px;margin-top:16px;font-weight:700}
+.main:hover{filter:brightness(1.07)}
+button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:10px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .4s}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 15px;margin:9px 0;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:12px;padding:13px 15px;border-radius:14px;background:var(--sand);line-height:1.9;font-size:15px}
+.hide{display:none}
+.snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:20px;z-index:5}
+.big{font-size:56px;font-family:Amiri,serif;color:var(--teal);margin:0}
+.center{text-align:center}
+.streak{color:var(--teal);font-weight:700}
+</style>
+</head>
+<body>
+<button class="snd" id="snd" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+<div class="app">
+ <div id="start" class="card center">
+  <span class="badge">الوحدة التاسعة · الدرس 22</span>
+  <h1>رحلة الإسراء</h1>
+  <p>لعبة أسئلة عن تفسير سورة الإسراء من الآية (23) إلى الآية (30)</p>
+  <p>١٢ سؤالًا · اختاري الإجابة الصحيحة واقرئي التوضيح بعد كل سؤال</p>
+  <button class="main" id="go">ابدئي اللعبة</button>
+  <div class="credits">عمل الطالبة: <b>دانية محمود قاضي</b><br>إشراف المعلمة: <b>زهراء عقيلي</b></div>
+ </div>
+ <div id="play" class="card hide">
+  <div class="top"><span id="num"></span><span class="streak" id="stk"></span><span id="sc"></span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <h2 id="q"></h2>
+  <div id="opts"></div>
+  <div id="exp" class="exp hide"></div>
+  <button class="main hide" id="next">السؤال التالي</button>
+ </div>
+ <div id="end" class="card center hide">
+  <p class="big" id="stars"></p>
+  <h1 id="title"></h1>
+  <p id="msg"></p>
+  <p>نتيجتك: <b id="fin"></b></p>
+  <button class="main" id="again">العبي مرة أخرى</button>
+  <div class="credits">عمل الطالبة: <b>دانية محمود قاضي</b><br>إشراف المعلمة: <b>زهراء عقيلي</b></div>
+ </div>
+</div>
+<script>
+var Q=[
+["في أي نوع من السور تُصنَّف سورة الإسراء؟",["مكية","مدنية","نزلت في الهجرة","نزلت يوم الفتح"],0,"سورة الإسراء مكية، وعدد آياتها (111) آية، ونزلت بعد سورة القصص."],
+["لماذا سُمّيت السورة بهذا الاسم؟",["لأنها ذكرت حادثة الإسراء بالنبي ﷺ","لأنها ذكرت قصة موسى","لأنها تتحدث عن الإنفاق","لأنها نزلت ليلًا"],0,"سُمّيت بالإسراء لذكرها حادثة الإسراء من المسجد الحرام إلى المسجد الأقصى، وتُسمّى أيضًا سورة بني إسرائيل."],
+["ما معنى كلمة (قضى) في قوله تعالى: ﴿وقضى ربك﴾؟",["أمر وأوجب","انتهى","حكم بالعقوبة","قدّر الرزق"],0,"قضى هنا بمعنى: أمر وأوجب."],
+["ما أهم واجب على المكلّف وأعظم فريضة عليه؟",["إفراد الله بالعبادة","بر الوالدين","الإنفاق","صلة الرحم"],0,"أهم واجب هو إفراد الله بالعبادة، وهو الغاية من خلق الجن والإنس ومن إرسال الرسل."],
+["ما الكلمة التي تدل على أن الأصل أن يكبر الوالدان في كنف ابنهما؟",["عندك","أحدهما","كلاهما","أُفّ"],0,"قوله تعالى ﴿عندك الكبر﴾ تدل على أن الأصل أن يكبر الوالدان في كنف ابنهما وتحت رعايته."],
+["لماذا جاءت كلمة (إحسانًا) بالتنكير في قوله ﴿وبالوالدين إحسانًا﴾؟",["للدلالة على التعظيم","للدلالة على التقليل","للتخصيص","للتشبيه"],0,"التنكير يدل على التعظيم، أي: إحسانًا عظيمًا كاملًا."],
+["ما معنى (الأوابين)؟",["التائبون الراجعون إلى الله","المسافرون","المسرفون","الفقراء"],0,"الأوابون: التائبون الراجعون إلى الله، وهو سبحانه غفور لهم."],
+["من هو (ابن السبيل)؟",["المسافر المنقطع عن أهله وماله","اليتيم","الفقير الساكن","من يسأل الناس"],0,"ابن السبيل هو المسافر المنقطع عن أهله وماله، وله حق في المساعدة والضيافة."],
+["ما معنى (مغلولة) في قوله ﴿ولا تجعل يدك مغلولة إلى عنقك﴾؟",["مقبوضة عن البذل والإنفاق","مقطوعة","مرفوعة بالدعاء","مملوءة مالًا"],0,"اليد المغلولة كناية عن البخل، أي مقبوضة عن البذل والإنفاق."],
+["ماذا قال تعالى عن المبذّرين؟",["إخوان الشياطين","من الأوابين","من الصالحين","من المحسنين"],0,"﴿إن المبذرين كانوا إخوان الشياطين﴾، لأنهم يتبعونهم في الإسراف وتجاوز الحد."],
+["ما معنى (يقدر) في قوله ﴿ويقدر﴾؟",["يضيّق الرزق","يعطي الرزق","يقدّر العمر","يمنع الماء"],0,"يقدر: يُضيّق الرزق على من يشاء وفق علمه وحكمته."],
+["ما القول الذي نُؤمر به إن أعرضنا عن ذوي القربى والمساكين لعدم القدرة؟",["قولًا ميسورًا","قولًا شديدًا","الإعراض التام","الاعتذار بالمال"],0,"﴿فقل لهم قولًا ميسورًا﴾: كلام حسن جميل، كالوعد الجميل والدعاء لهم بالغنى."]
+];
+var i=0,score=0,streak=0,done=false;
+var $=function(x){return document.getElementById(x)};
+var AC=null,muted=false;
+function tone(f,d,t,v,type){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(t||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v||.18,s+.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+function sClick(){tone(520,.12,0,.1)}
+function sOk(){tone(659,.25,0);tone(880,.4,.12)}
+function sNo(){tone(247,.35,0,.12,'triangle');tone(196,.45,.15,.12,'triangle')}
+function sWin(){[523,659,784,1047].forEach(function(f,n){tone(f,.5,n*.15)})}
+$("snd").onclick=function(){muted=!muted;$("snd").textContent=muted?'🔇':'🔊';if(!muted)sClick()};
+function shuffle(a){for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
+function show(id){["start","play","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function load(){
+ done=false;var q=Q[i];
+ $("num").textContent="السؤال "+(i+1)+" من "+Q.length;
+ $("sc").textContent="النقاط: "+score;
+ $("stk").textContent=streak>1?"تتابع ×"+streak:"";
+ $("bar").style.width=(i/Q.length*100)+"%";
+ $("q").textContent=q[0];
+ $("exp").classList.add("hide");$("next").classList.add("hide");
+ var box=$("opts");box.innerHTML="";
+ var items=q[1].map(function(t,n){return{t:t,r:n===q[2]}});
+ shuffle(items).forEach(function(o){
+  var b=document.createElement("button");b.className="opt";b.textContent=o.t;
+  b.onclick=function(){pick(b,o.r)};box.appendChild(b)});
+}
+function pick(b,right){
+ if(done)return;done=true;
+ var btns=$("opts").children;
+ var items=Q[i];
+ for(var n=0;n<btns.length;n++){btns[n].disabled=true;if(btns[n].textContent===items[1][items[2]])btns[n].classList.add("ok")}
+ if(right){score+=10+(streak>=2?5:0);streak++;sOk()}else{b.classList.add("no");streak=0;sNo()}
+ $("sc").textContent="النقاط: "+score;
+ $("stk").textContent=streak>1?"تتابع ×"+streak:"";
+ $("exp").textContent=(right?"أحسنتِ! ":"إجابتك غير صحيحة. ")+items[3];
+ $("exp").classList.remove("hide");
+ $("next").textContent=i===Q.length-1?"شاهدي النتيجة":"السؤال التالي";
+ $("next").classList.remove("hide");
+}
+function finish(){
+ var max=Q.length*10,pct=score/max;
+ var s=pct>=1?"★★★":pct>=.7?"★★☆":"★☆☆";
+ $("stars").textContent=s;
+ $("title").textContent=pct>=1?"ممتازة!":pct>=.7?"أحسنتِ!":"بداية جميلة";
+ $("msg").textContent=pct>=.7?"أتقنتِ معاني آيات سورة الإسراء (23–30) وأحكامها.":"راجعي الدرس ثم أعيدي المحاولة، وستتقنينه بإذن الله.";
+ $("fin").textContent=score+" نقطة";if(pct>=.7)sWin();else sOk();
+ show("end");
+}
+$("go").onclick=function(){sClick();i=0;score=0;streak=0;show("play");load()};
+$("next").onclick=function(){i++;if(i>=Q.length)finish();else load()};
+$("again").onclick=function(){i=0;score=0;streak=0;show("play");load()};
+</script>
+</body>
+</html>
